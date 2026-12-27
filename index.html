@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电路基础速记卡 · 翻卡记忆与选择题自测</title>
+<meta name="description" content="原创电路基础速记卡：欧姆定律、基尔霍夫定律、电容电感、二极管、三极管、运算放大器等核心概念，支持翻卡、分类筛选、掌握标记与选择题自测，离线可用，无需注册。">
+<meta name="keywords" content="电路基础,速记卡,模拟电子,欧姆定律,运算放大器,学习工具">
+<meta property="og:title" content="电路基础速记卡">
+<meta property="og:description" content="翻卡记忆 + 选择题自测，离线可用。">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#17203a;--muted:#66708c;--line:#dfe5f2;--accent:#2563eb;--accent2:#7c3aed;--good:#059669;--bad:#dc2626;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#eef2ff,#f4f6fb 45%,#ecfeff);color:var(--ink);min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 48px}
+header{text-align:center;margin-bottom:20px}h1{margin:0 0 8px;font-size:clamp(28px,5vw,42px);letter-spacing:.02em}
+.sub{color:var(--muted);margin:0;line-height:1.7}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 18px;text-align:center;min-width:104px}
+.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .35s}
+.tabs,.cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 18px;transition:.15s}
+button:hover{border-color:var(--accent);color:var(--accent)}button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.good{border-color:#a7f3d0;color:var(--good)}button.bad{border-color:#fecaca;color:var(--bad)}
+.scene{perspective:1200px;margin:8px auto 16px;max-width:640px}
+.flip{position:relative;width:100%;min-height:300px;transform-style:preserve-3d;transition:transform .55s;cursor:pointer}
+.flip.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 40px rgba(37,60,140,.12);padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.face.back{transform:rotateY(180deg);background:linear-gradient(150deg,#1e3a8a,#5b21b6);color:#fff;border:none}
+.tag{font-size:12px;padding:4px 12px;border-radius:99px;background:#e0e7ff;color:#3730a3}
+.back .tag{background:rgba(255,255,255,.2);color:#fff}
+.q{font-size:clamp(20px,3.6vw,27px);font-weight:700;line-height:1.55}
+.a{font-size:clamp(17px,3vw,21px);line-height:1.8}
+.hint{color:var(--muted);font-size:13px}.back .hint{color:rgba(255,255,255,.75)}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.pos{text-align:center;color:var(--muted);margin:10px 0 0;font-size:14px}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;max-width:640px;margin:0 auto;box-shadow:0 18px 40px rgba(37,60,140,.10)}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{text-align:left;border-radius:14px;padding:14px 16px;line-height:1.6}
+.opt.right{background:#ecfdf5;border-color:var(--good);color:#065f46}.opt.wrong{background:#fef2f2;border-color:var(--bad);color:#991b1b}
+.feedback{min-height:28px;text-align:center;margin-top:14px;font-weight:600}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px;line-height:1.8}
+@media(max-width:560px){.face{padding:22px}.flip{min-height:330px}.stat{min-width:88px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>⚡ 电路基础速记卡</h1>
+<p class="sub">24 张原创速记卡，覆盖电路定律、储能元件与常用器件。<br>点卡片翻面看答案，标记掌握程度，再用选择题自测一轮。</p>
+</header>
+
+<div class="stats">
+<div class="stat"><b id="stTotal">24</b><span>卡片总数</span></div>
+<div class="stat"><b id="stKnown">0</b><span>已掌握</span></div>
+<div class="stat"><b id="stPct">0%</b><span>掌握率</span></div>
+<div class="stat"><b id="stScore">—</b><span>最近自测</span></div>
+</div>
+<div class="bar" aria-label="掌握进度"><i id="barFill"></i></div>
+
+<div class="tabs">
+<button id="tabCard" class="on" onclick="setMode('card')">🃏 翻卡记忆</button>
+<button id="tabQuiz" onclick="setMode('quiz')">📝 选择题自测</button>
+</div>
+<div class="cats" id="cats"></div>
+
+<section id="cardMode">
+<div class="scene"><div class="flip" id="flip" onclick="flipCard()" role="button" aria-label="点击翻卡">
+<div class="face front"><span class="tag" id="fTag"></span><div class="q" id="fQ"></div><div class="hint">点击卡片查看答案</div></div>
+<div class="face back"><span class="tag" id="bTag"></span><div class="a" id="bA"></div><div class="hint">再点一次翻回正面</div></div>
+</div></div>
+<div class="controls">
+<button onclick="move(-1)">← 上一张</button>
+<button class="bad" onclick="mark(false)">✗ 还不熟</button>
+<button class="good" onclick="mark(true)">✓ 已掌握</button>
+<button onclick="move(1)">下一张 →</button>
+<button onclick="shuffle()">🔀 洗牌</button>
+</div>
+<p class="pos" id="pos"></p>
+</section>
+
+<section id="quizMode" class="hidden">
+<div class="quiz">
+<span class="tag" id="qTag"></span>
+<div class="q" id="qText" style="margin-top:14px"></div>
+<div class="opts" id="qOpts"></div>
+<div class="feedback" id="qFb"></div>
+<div class="controls">
+<button class="primary hidden" id="qNext" onclick="nextQuiz()">下一题 →</button>
+<button onclick="startQuiz()">↻ 重新开始自测</button>
+</div>
+<p class="pos" id="qPos"></p>
+</div>
+</section>
+
+<footer>内容为通用学习科普整理，公式与结论请以教材为准；本页不构成专业工程建议。<br>进度只保存在本机浏览器（localStorage），不上传任何数据。MIT 开源。</footer>
+</div>
+
+<script>
+"use strict";
+const CARDS=[
+{cat:"电路定律",q:"欧姆定律的表达式是什么？",a:"U = I × R。电压（V）等于电流（A）乘以电阻（Ω），适用于线性电阻。"},
+{cat:"电路定律",q:"基尔霍夫电流定律（KCL）说什么？",a:"任一节点，流入电流之和等于流出电流之和，即 ΣI = 0（按参考方向带符号求和）。"},
+{cat:"电路定律",q:"基尔霍夫电压定律（KVL）说什么？",a:"沿任一闭合回路绕行一周，各段电压的代数和为零，即 ΣU = 0。"},
+{cat:"电路定律",q:"电阻串联时总电阻怎么算？电流有什么特点？",a:"总电阻等于各电阻之和；串联各处电流相同，电压按电阻大小成正比分配。"},
+{cat:"电路定律",q:"电阻并联时总电阻怎么算？电压有什么特点？",a:"总电阻的倒数等于各电阻倒数之和；并联各支路电压相同，电流按电阻成反比分配。"},
+{cat:"电路定律",q:"电功率 P 与电压、电流的关系？",a:"P = U × I；对电阻还可写成 P = I²R = U²/R，单位为瓦特（W）。"},
+{cat:"储能元件",q:"电容的定义式与单位？",a:"C = Q / U，电荷量与电压之比；单位法拉（F），常用 μF、nF、pF。"},
+{cat:"储能元件",q:"电容在直流稳态下相当于什么？",a:"相当于开路（断路）：充电完成后不再有电流通过，只隔直流、通交流。"},
+{cat:"储能元件",q:"电感在直流稳态下相当于什么？",a:"相当于短路（忽略线圈电阻时）：电流稳定后不再产生感应电压。"},
+{cat:"储能元件",q:"电容串联、并联时总电容怎么变？",a:"与电阻相反：并联总电容相加；串联总电容的倒数等于各电容倒数之和。"},
+{cat:"储能元件",q:"RC 电路的时间常数 τ 等于什么？有什么意义？",a:"τ = R × C。约经过 3~5 个 τ，充放电过程基本完成（达到约 95%~99%）。"},
+{cat:"储能元件",q:"容抗与感抗随频率如何变化？",a:"容抗 Xc = 1/(2πfC)，频率越高容抗越小；感抗 XL = 2πfL，频率越高感抗越大。"},
+{cat:"常用器件",q:"二极管的基本特性是什么？",a:"单向导电：正向导通（硅管压降约 0.7V），反向截止；反向电压过大时会被击穿。"},
+{cat:"常用器件",q:"稳压二极管工作在哪个区域？",a:"工作在反向击穿区，在一定电流范围内两端电压基本稳定，用于稳压与限幅。"},
+{cat:"常用器件",q:"NPN 三极管处于放大状态时，各极电位关系？",a:"集电极电位最高、基极居中、发射极最低，即 Vc > Vb > Ve，且发射结正偏、集电结反偏。"},
+{cat:"常用器件",q:"三极管电流放大系数 β 的定义？",a:"β = Ic / Ib，集电极电流与基极电流之比，放大状态下 Ie = Ic + Ib。"},
+{cat:"常用器件",q:"三极管的三种工作状态是哪三种？",a:"截止（Ib≈0）、放大（发射结正偏、集电结反偏）、饱和（两结均正偏，Ic 不再随 Ib 增大）。"},
+{cat:"常用器件",q:"场效应管与三极管控制方式有何不同？",a:"场效应管是电压控制电流器件（栅压控制漏极电流）；三极管是电流控制电流器件。"},
+{cat:"运算放大器",q:"理想运放的「虚短」指什么？",a:"负反馈且工作在线性区时，同相端与反相端电位近似相等，如同短路但并无电流。"},
+{cat:"运算放大器",q:"理想运放的「虚断」指什么？",a:"理想运放输入电阻无穷大，两输入端电流近似为零，如同断开。"},
+{cat:"运算放大器",q:"反相放大电路的电压增益公式？",a:"Au = −Rf / R1，负号表示输出与输入反相；信号从反相端输入。"},
+{cat:"运算放大器",q:"同相放大电路的电压增益公式？",a:"Au = 1 + Rf / R1，输出与输入同相；增益恒大于等于 1。"},
+{cat:"运算放大器",q:"电压跟随器的特点是什么？",a:"增益为 1，输出跟随输入；输入阻抗高、输出阻抗低，常用于隔离与阻抗变换。"},
+{cat:"运算放大器",q:"运放开环使用时通常作什么器件？",a:"作比较器：同相端电位高于反相端时输出高电平，反之输出低电平。"}
+];
+const $=id=>document.getElementById(id);
+let mode="card",cat="全部",order=CARDS.map((_,i)=>i),idx=0;
+let known={};try{known=JSON.parse(localStorage.getItem("circuit-known")||"{}")}catch(e){known={}}
+let lastScore=localStorage.getItem("circuit-score")||"—";
+const cats=["全部",...new Set(CARDS.map(c=>c.cat))];
+function pool(){return order.filter(i=>cat==="全部"||CARDS[i].cat===cat)}
+function renderCats(){$("cats").innerHTML=cats.map(c=>'<button class="'+(c===cat?"on":"")+'" onclick="setCat(\''+c+'\')">'+c+'</button>').join("")}
+function setCat(c){cat=c;idx=0;renderCats();showCard();if(mode==="quiz")startQuiz()}
+function setMode(m){mode=m;$("tabCard").classList.toggle("on",m==="card");$("tabQuiz").classList.toggle("on",m==="quiz");
+$("cardMode").classList.toggle("hidden",m!=="card");$("quizMode").classList.toggle("hidden",m!=="quiz");
+if(m==="quiz")startQuiz()}
+function showCard(){const p=pool();if(!p.length)return;idx=((idx%p.length)+p.length)%p.length;
+const c=CARDS[p[idx]];$("flip").classList.remove("flipped");
+$("fTag").textContent=c.cat+(known[p[idx]]?" · ✓ 已掌握":"");$("bTag").textContent=c.cat;
+$("fQ").textContent=c.q;$("bA").textContent=c.a;
+$("pos").textContent="第 "+(idx+1)+" / "+p.length+" 张";updateStats()}
+function flipCard(){$("flip").classList.toggle("flipped")}
+function move(d){idx+=d;showCard()}
+function mark(ok){const p=pool();known[p[idx]]=ok;localStorage.setItem("circuit-known",JSON.stringify(known));idx++;showCard()}
+function shuffle(){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}idx=0;showCard()}
+function updateStats(){const n=Object.values(known).filter(Boolean).length;
+$("stTotal").textContent=CARDS.length;$("stKnown").textContent=n;
+const pct=Math.round(n/CARDS.length*100);$("stPct").textContent=pct+"%";
+$("barFill").style.width=pct+"%";$("stScore").textContent=lastScore}
+/* quiz */
+let quiz=[],qi=0,score=0,answered=false;
+function startQuiz(){const p=pool().slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+quiz=p.slice(0,Math.min(10,p.length));qi=0;score=0;showQuiz()}
+function showQuiz(){answered=false;const ci=quiz[qi],c=CARDS[ci];
+$("qTag").textContent=c.cat;$("qText").textContent=c.q;$("qFb").textContent="";
+$("qNext").classList.add("hidden");
+const wrong=CARDS.map((x,i)=>i).filter(i=>i!==ci);
+for(let i=wrong.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[wrong[i],wrong[j]]=[wrong[j],wrong[i]]}
+const opts=[ci,...wrong.slice(0,3)];
+for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+$("qOpts").innerHTML=opts.map(i=>'<button class="opt" data-i="'+i+'" onclick="answer(this,'+i+','+ci+')">'+CARDS[i].a+'</button>').join("");
+$("qPos").textContent="第 "+(qi+1)+" / "+quiz.length+" 题 · 已答对 "+score+" 题"}
+function answer(el,pick,right){if(answered)return;answered=true;
+document.querySelectorAll(".opt").forEach(b=>{if(+b.dataset.i===right)b.classList.add("right")});
+if(pick===right){score++;$("qFb").textContent="✓ 回答正确";$("qFb").style.color="var(--good)"}
+else{el.classList.add("wrong");$("qFb").textContent="✗ 不对，绿色为正确答案";$("qFb").style.color="var(--bad)"}
+$("qNext").textContent=qi+1>=quiz.length?"查看结果":"下一题 →";$("qNext").classList.remove("hidden");
+$("qPos").textContent="第 "+(qi+1)+" / "+quiz.length+" 题 · 已答对 "+score+" 题"}
+function nextQuiz(){qi++;if(qi>=quiz.length){lastScore=score+"/"+quiz.length;
+localStorage.setItem("circuit-score",lastScore);updateStats();
+$("qTag").textContent="自测完成";$("qText").textContent="本轮答对 "+score+" / "+quiz.length+" 题"+(score===quiz.length?"，全对！🎉":"，把答错的卡片翻几遍再测一次吧。");
+$("qOpts").innerHTML="";$("qFb").textContent="";$("qNext").classList.add("hidden");$("qPos").textContent="";return}
+showQuiz()}
+document.addEventListener("keydown",e=>{if(mode!=="card")return;
+if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowLeft")move(-1);
+else if(e.key===" "){e.preventDefault();flipCard()}});
+renderCats();showCard();updateStats();
+</script>
+</body>
+</html>
