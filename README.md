@@ -1,28 +1,39 @@
-# 电路基础速记卡（circuit-flashcards）
+# Circuit Flashcards · 电路基础速记卡
 
-原创学习笔记型网页：24 张电路基础速记卡，翻卡记忆 + 选择题自测，单文件、离线可用、无需注册。
+24 original circuit-theory flashcards with category filters, mastery marks and a multiple-choice self-test. Offline, no signup.
 
-**在线体验：** https://jk1186439-dotcom.github.io/circuit-flashcards/
+**Live demo:** https://jk1186439-dotcom.github.io/circuit-flashcards/
 
-## 内容覆盖
+[简体中文](README.zh-CN.md)
 
-- **电路定律**：欧姆定律、基尔霍夫电流/电压定律、串并联、电功率
-- **储能元件**：电容、电感、时间常数、容抗与感抗
-- **常用器件**：二极管、稳压管、三极管三种状态、场效应管
-- **运算放大器**：虚短、虚断、反相/同相放大、电压跟随器、比较器
+## Features
 
-## 用法
+- 24 original cards
+- Category filters
+- Mastery tracking
+- Quiz self-test
+- Offline single file
 
-1. 打开 `index.html`（或上方在线链接）即可使用，无需联网与安装。
-2. **翻卡记忆**：点击卡片翻面看答案；用「已掌握 / 还不熟」标记，进度条实时更新；支持分类筛选、洗牌与键盘操作（←/→ 切卡、空格翻卡）。
-3. **选择题自测**：每轮随机抽 10 题（可按分类抽题），答完显示得分并保存在本机。
+## Quick start
 
-## 说明
+Open the live demo above, or download `index.html` and open it in any modern browser. No build step, no dependencies.
 
-- 全部卡片为原创整理的通用学习科普，公式与结论请以教材为准；本项目不构成专业工程建议。
-- 无演示账号、无真实个人信息；掌握进度与自测成绩只保存在本机浏览器 `localStorage`，不上传任何数据。
-- 纯 HTML/CSS/JS 单文件实现，不引用任何外部图片、字体或脚本库。
+## Why this exists
 
-## 许可
+Built as an original, local-first tool: no account, no tracking, no server, and it keeps working offline. It is maintained under a quality-first open-source standard — real functionality only, no fake buttons or fabricated statistics.
 
-MIT License，见 [LICENSE](LICENSE)。
+## Privacy
+
+Everything runs locally in your browser/terminal. No data is uploaded. Any demo data is fictional.
+
+## Known limitations
+
+See [CHANGELOG.md](CHANGELOG.md) for the current state and planned improvements. This is a small single-purpose tool; it intentionally does not try to replace full-featured commercial products.
+
+## Contributing
+
+Issues and pull requests are welcome. Please verify core functionality by actually running it before submitting.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
